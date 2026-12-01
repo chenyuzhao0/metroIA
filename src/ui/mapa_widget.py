@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QPixmap, QPainter, QPen, QBrush, QColor, QFont, QPolygonF
 from PySide6.QtCore import Qt, Signal, QTimer, QPointF
+from src.model.grafo import es_estacion_accesible
 
 TIEMPO_TRAMO_SEG = 180.0   # 3 minutos entre estaciones
 TIEMPO_PARADA_SEG = 30.0   # 30 segundos en cada estación
@@ -73,7 +74,7 @@ class MapaMetrorreyView(QGraphicsView):
     estacion_clicada = Signal(str)
     estacion_toggle_corte = Signal(str)
 
-    def __init__(self, datos_red, ruta_imagen="assets/plano_metrorrey.png"):
+    def __init__(self, datos_red, ruta_imagen=None):
         super().__init__()
         self.scene = QGraphicsScene(self)
         self.setScene(self.scene)
@@ -94,6 +95,9 @@ class MapaMetrorreyView(QGraphicsView):
         self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
         self.setStyleSheet("border: 1px solid #CBD5E1; border-radius: 12px; background-color: #EBE6DD;")
 
+        if ruta_imagen is None:
+            raiz = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+            ruta_imagen = os.path.join(raiz, "assets", "plano_metrorrey.png")
         self._cargar_fondo_o_esquema(ruta_imagen)
         self._dibujar_estado_cortes()
         self._dibujar_nodos_y_nombres()
@@ -408,7 +412,12 @@ class MapaMetrorreyView(QGraphicsView):
 
         estado_txt = "⛔ CORTADA (Fuera de servicio)" if info.get("cortada", False) else "✅ Operativa"
         tipo_txt = "Subterránea" if info["subterranea"] else "Elevada / Superficie"
-        acc_txt = "Sí ♿ (Apta movilidad reducida)" if info["ascensor"] else f"No ({info['escaleras']} tramos escaleras)"
+        if info.get("ascensor", False):
+            acc_txt = "Sí ♿ (ascensor)"
+        elif es_estacion_accesible(info):
+            acc_txt = "Sí ♿ (no subterránea)"
+        else:
+            acc_txt = f"No ({info.get('escaleras', 0)} tramos escaleras)"
         trans_txt = f"\n🔄 Transbordo con: {', '.join(transbordos_info)}" if transbordos_info else ""
 
         descripcion = (

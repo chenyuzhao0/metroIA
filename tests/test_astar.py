@@ -94,6 +94,11 @@ class TestAStarMetrorrey(unittest.TestCase):
         self.assertIsNone(res_no["coste_g"])
         self.assertIn("mensaje_error", res_no)
 
+    def test_estacion_desconocida(self):
+        res = calcular_ruta_astar(self._parametros("No_Existe", "Talleres_L1"))
+        self.assertEqual(res["ruta"], [])
+        self.assertIn("desconocida", res["mensaje_error"])
+
     def test_heuristica_haversine_y_validacion(self):
         c1 = obtener_coordenadas(self.datos["estaciones"], "Talleres_L1")
         c2 = obtener_coordenadas(self.datos["estaciones"], "Exposicion_L1")

@@ -11,19 +11,19 @@ from src.ui.mapa_widget import MapaMetrorreyView
 
 HORA_APERTURA_MIN = 5 * 60            # 05:00
 HORA_CIERRE_MADRUGADA = 1 * 60 + 30   # 01:30
-TIEMPO_MEDIO_TRAMO_MIN = 3.0          # Parámetro interno del motor
+TIEMPO_MEDIO_TRAMO_MIN = 3.0          # Solo para la ruta de demostración sin motor
 TIEMPO_PARADA_MIN = 0.5               # Parámetro interno del motor
 
 
-def cargar_json_red():
-    raiz_proyecto = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    carpeta_data = os.path.join(raiz_proyecto, "data")
-    if os.path.exists(carpeta_data):
-        for archivo in os.listdir(carpeta_data):
-            if archivo.endswith(".json"):
-                with open(os.path.join(carpeta_data, archivo), "r", encoding="utf-8") as f:
-                    return json.load(f)
-    raise FileNotFoundError(f"No se encontró ningún archivo .json en '{carpeta_data}'")
+RAIZ_PROYECTO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+RUTA_DATOS = os.path.join(RAIZ_PROYECTO, "data", "estaciones.json")
+
+
+def cargar_json_red(ruta=RUTA_DATOS):
+    if not os.path.exists(ruta):
+        raise FileNotFoundError(f"No se encontró el fichero de datos '{ruta}'")
+    with open(ruta, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 class MainWindow(QMainWindow):
@@ -545,7 +545,6 @@ class MainWindow(QMainWindow):
             "afluencia": self.nivel_afluencia_actual,
             "movilidad_reducida": self.btn_movilidad.isChecked(),
             "penalizacion_transbordo": self.slider_transbordo.value(),
-            "tiempo_medio_tramo_min": TIEMPO_MEDIO_TRAMO_MIN,
             "tiempo_parada_min": TIEMPO_PARADA_MIN,
         }
 
@@ -597,7 +596,8 @@ class MainWindow(QMainWindow):
 
         self.val_tiempo.setText(f"{minutos_redondeados} min")
         self.val_llegada.setText(hora_llegada)
-        self.val_paradas.setText(str(len(ruta)))
+        # Un transbordo son dos nodos (Est_L1, Est_L2) de la misma estación física
+        self.val_paradas.setText(str(len(ruta) - len(transbordos)))
         self.val_transbordos.setText(str(len(transbordos)))
 
         for i, est_id in enumerate(ruta):

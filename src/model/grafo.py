@@ -1,4 +1,4 @@
-from src.algorithm.heuristica import distancia_haversine_km
+from src.algorithm.heuristica import distancia_haversine_km, VELOCIDAD_COMERCIAL_KMH
 
 
 def obtener_coordenadas(estaciones, est_id):
@@ -61,7 +61,7 @@ def obtener_vecinos(estaciones, adyacencia, nodo_actual, opciones):
                 obtener_coordenadas(estaciones, nodo_actual),
                 obtener_coordenadas(estaciones, vecino)
             )
-            tiempo_viaje = (dist_km / 38.0) * 60
+            tiempo_viaje = (dist_km / VELOCIDAD_COMERCIAL_KMH) * 60
             tiempo_parada = opciones.get("tiempo_parada_min", 0.5)
             afluencia = opciones.get("afluencia", "media")
             aforo = estaciones[vecino].get("aforo", 50)

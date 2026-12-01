@@ -12,6 +12,15 @@ def calcular_ruta_astar(parametros, heuristica=heuristica_tiempo_min):
     datos_red = parametros["datos_red"]
     estaciones = datos_red["estaciones"]
     movilidad_reducida = parametros.get("movilidad_reducida", False)
+
+    for est_id, rol in ((origen, "origen"), (destino, "destino")):
+        if est_id not in estaciones:
+            return {
+                "ruta": [], "tiempo_total": None, "transbordos": [],
+                "coste_g": None, "nodos_expandidos": 0,
+                "mensaje_error": f"Estación de {rol} desconocida: '{est_id}'."
+            }
+
     adyacencia = construir_adyacencia(datos_red)
 
     if estaciones[origen].get("cortada", False) or estaciones[destino].get("cortada", False):
