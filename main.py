@@ -1,4 +1,4 @@
-"""Punto de entrada principal de la aplicación Metrorrey (A*)."""
+# Punto de entrada del programa
 import sys
 from PySide6.QtWidgets import QApplication
 from src.ui.main_window import MainWindow

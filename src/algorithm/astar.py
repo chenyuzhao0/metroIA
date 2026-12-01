@@ -1,13 +1,13 @@
-import heapq
+import heapq  #Algoritmo A* sobre la red
 from src.model.grafo import (
     construir_adyacencia, obtener_coordenadas,
     obtener_vecinos, es_estacion_accesible
-)
+) # Devuelve siempre el mismo formato para que la interfaz no tenga que distinguir entre error y éxito
 from src.algorithm.heuristica import heuristica_tiempo_min
 
 
 def calcular_ruta_astar(parametros, heuristica=heuristica_tiempo_min):
-    origen = parametros["origen"]
+    origen = parametros["origen"]    # Ruta de coste mínimo entre parametros
     destino = parametros["destino"]
     datos_red = parametros["datos_red"]
     estaciones = datos_red["estaciones"]
@@ -87,14 +87,14 @@ def calcular_ruta_astar(parametros, heuristica=heuristica_tiempo_min):
             "coste_g": None, "nodos_expandidos": nodos_expandidos,
             "mensaje_error": motivo
         }
-
+     # origen (cuyo padre es None) y se invierte.
     ruta = []
     nodo = destino
     while nodo is not None:
         ruta.append(nodo)
         nodo = padres[nodo]
     ruta.reverse()
-
+ # Un transbordo es cualquier arista entre nodos de distinta línea
     transbordos = []
     for i in range(len(ruta) - 1):
         u = ruta[i]

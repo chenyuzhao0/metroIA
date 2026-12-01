@@ -1,5 +1,5 @@
 from src.algorithm.heuristica import distancia_haversine_km, VELOCIDAD_COMERCIAL_KMH
-
+# Cada nodo es un par (estación, línea) sonnodos distintos unidos por una arista de transbordo.
 
 def obtener_coordenadas(estaciones, est_id):
     est = estaciones[est_id]
@@ -45,6 +45,7 @@ def construir_adyacencia(datos_red):
 
 
 def obtener_vecinos(estaciones, adyacencia, nodo_actual, opciones):
+    # Sucesores de un nodo con su coste en minutos: [(vecino, coste, tipo)].
     movilidad_reducida = opciones.get("movilidad_reducida", False)
 
     if estaciones[nodo_actual].get("cortada", False):
@@ -81,6 +82,7 @@ def obtener_vecinos(estaciones, adyacencia, nodo_actual, opciones):
 
             coste = tiempo_viaje + extra_afluencia + extra_movilidad + tiempo_parada
         else:
+             # Transbordo sin ascensor: para silla de ruedas la arista no existe
             if movilidad_reducida and not arista.get("ascensor", True):
                 continue
 

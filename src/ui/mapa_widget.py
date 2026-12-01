@@ -3,6 +3,7 @@ from PySide6.QtWidgets import (
     QGraphicsView, QGraphicsScene, QGraphicsEllipseItem,
     QGraphicsLineItem, QGraphicsTextItem, QGraphicsRectItem, QGraphicsPolygonItem
 )
+# Plano interactivo de Metrorrey dibujado con QGraphicsScene.
 from PySide6.QtGui import QPixmap, QPainter, QPen, QBrush, QColor, QFont, QPolygonF
 from PySide6.QtCore import Qt, Signal, QTimer, QPointF
 from src.model.grafo import es_estacion_accesible

@@ -8,11 +8,11 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QColor
 from PySide6.QtCore import Qt, QTime
 from src.ui.mapa_widget import MapaMetrorreyView
-
-HORA_APERTURA_MIN = 5 * 60            # 05:00
-HORA_CIERRE_MADRUGADA = 1 * 60 + 30   # 01:30
-TIEMPO_MEDIO_TRAMO_MIN = 3.0          # Solo para la ruta de demostración sin motor
-TIEMPO_PARADA_MIN = 0.5               # Parámetro interno del motor
+# Ventana principal: panel de opciones a la izquierda, plano a la derecha.
+HORA_APERTURA_MIN = 5 * 60         # 05:00
+HORA_CIERRE_MADRUGADA = 1 * 60 + 30  # 01:30
+TIEMPO_MEDIO_TRAMO_MIN = 3.0   # Solo para la ruta de demostración sin motor
+TIEMPO_PARADA_MIN = 0.5    # Parámetro interno del motor
 
 
 RAIZ_PROYECTO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -20,6 +20,7 @@ RUTA_DATOS = os.path.join(RAIZ_PROYECTO, "data", "estaciones.json")
 
 
 def cargar_json_red(ruta=RUTA_DATOS):
+    # Ruta absoluta calculada desde este fichero
     if not os.path.exists(ruta):
         raise FileNotFoundError(f"No se encontró el fichero de datos '{ruta}'")
     with open(ruta, "r", encoding="utf-8") as f:
@@ -193,7 +194,7 @@ class MainWindow(QMainWindow):
         layout_principal.setContentsMargins(14, 14, 14, 14)
         layout_principal.setSpacing(14)
 
-        # --- PANEL IZQUIERDO ---
+        # PANEL IZQUIERDO 
         scroll_izq = QScrollArea()
         scroll_izq.setWidgetResizable(True)
         scroll_izq.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
@@ -205,7 +206,7 @@ class MainWindow(QMainWindow):
         layout_izq.setContentsMargins(4, 2, 8, 4)
         layout_izq.setSpacing(12)
 
-        # 0. Cabecera limpia orientada al pasajero
+        #  Cabecera limpia orientada al pasajero
         header = QFrame()
         header.setObjectName("HeaderCard")
         layout_header = QVBoxLayout(header)
