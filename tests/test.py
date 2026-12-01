@@ -28,7 +28,12 @@ RUTA_DATOS = os.path.join(os.path.dirname(__file__), "..", "data", "estaciones.j
 
 def _cargar():
     with open(RUTA_DATOS, "r", encoding="utf-8") as f:
-        return json.load(f)
+        datos = json.load(f)
+    for e in datos["estaciones"].values():
+        e["cortada"] = False
+    for c in datos["conexiones"] + datos["transbordos"]:
+        c["cortada"] = False
+    return datos
 
 
 def _params(datos, origen, destino, **extras):
