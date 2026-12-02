@@ -1,5 +1,5 @@
 from src.algorithm.heuristica import distancia_haversine_km, VELOCIDAD_COMERCIAL_KMH
-# Cada nodo es un par (estación, línea) sonnodos distintos unidos por una arista de transbordo.
+# Cada nodo es un par (estación, línea) son nodos distintos unidos por una arista de transbordo.
 
 def obtener_coordenadas(estaciones, est_id):
     est = estaciones[est_id]

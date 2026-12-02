@@ -2,9 +2,9 @@ from math import radians, sin, cos, sqrt, atan2
 
 RADIO_TIERRA_KM = 6371.0
 VELOCIDAD_COMERCIAL_KMH = 38.0
- # h(n) estima los minutos que faltan hasta el destino para que A* devuelve la ruta óptima.
+ # h(n) estima los minutos que faltan hasta el destino para que A* devuelva la ruta óptima.
 
-def distancia_haversine_km(coord1, coord2):   # Distancia entre dos cordenadas en km.
+def distancia_haversine_km(coord1, coord2):   # Distancia entre dos coordenadas en km.
     lat1, lon1, lat2, lon2 = map(radians, [*coord1, *coord2])
     dlat = lat2 - lat1
     dlon = lon2 - lon1
